@@ -1,4 +1,4 @@
-package org.example;
+package org.example.Data_Model;
 
 public final class SimpleTask extends Task{
     private int startHour;
@@ -10,8 +10,8 @@ public final class SimpleTask extends Task{
     }
 
 
-    public SimpleTask(int idTask, String statusTask, int endHour, int startHour) {
-        super(idTask, statusTask);
+    public SimpleTask(String statusTask, int endHour, int startHour) {
+        super(statusTask);
         this.endHour = endHour;
         this.startHour = startHour;
     }

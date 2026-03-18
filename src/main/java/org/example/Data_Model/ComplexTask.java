@@ -1,4 +1,4 @@
-package org.example;
+package org.example.Data_Model;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -24,8 +24,8 @@ public final class ComplexTask extends Task{
         tasks.remove(task);
     }
 
-    public ComplexTask(int idTask, String statusTask, List<Task> tasks) {
-        super(idTask, statusTask);
+    public ComplexTask(String statusTask, List<Task> tasks) {
+        super( statusTask);
         this.tasks = new ArrayList<>(tasks);
     }
 

@@ -1,4 +1,4 @@
-package org.example;
+package org.example.Data_Model;
 
 sealed public abstract class Task permits SimpleTask, ComplexTask {
     private int idTask;
@@ -7,7 +7,7 @@ sealed public abstract class Task permits SimpleTask, ComplexTask {
 
     public abstract int estimateDuration();
 
-    public Task(int idTask, String statusTask) {
+    public Task(String statusTask) {
         this.idTask = idcnt++;
         this.statusTask = statusTask;
     }
