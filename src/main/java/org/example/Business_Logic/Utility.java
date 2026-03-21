@@ -6,27 +6,29 @@ import org.example.Data_Model.Task;
 import java.util.*;
 
 public class Utility {
-    public static void displayEmployeeGraterWorkDuration40(Map<Employee, List<Task>> map, TaskManagement t){
+    public static List<Employee> displayEmployeeGraterWorkDuration40(Map<Employee, List<Task>> map, TaskManagement t){
          List<Employee> filter = new ArrayList<>();
+         Map<Employee, Integer> auxmap= new HashMap<>();
 
          for(Map.Entry<Employee, List<Task>> entry : map.entrySet()){
-             if(t.calculateEmployeeWorkDuration(entry.getKey().getIdEmployee()) >=40){
+             int time =t.calculateEmployeeWorkDuration(entry.getKey().getIdEmployee());
+             if(time >=40){
                  filter.add(entry.getKey());
+                 auxmap.put(entry.getKey(),time);
              }
          }
 
          Collections.sort(filter, new Comparator<Employee>() {
              public int compare(Employee e1, Employee e2) {
-                 int t1 = t.calculateEmployeeWorkDuration(e1.getIdEmployee());
-                 int t2 = t.calculateEmployeeWorkDuration(e2.getIdEmployee());
+//                 int t1 = t.calculateEmployeeWorkDuration(e1.getIdEmployee());
+//                 int t2 = t.calculateEmployeeWorkDuration(e2.getIdEmployee());
+                 int t1 = auxmap.get(e1);
+                 int t2 = auxmap.get(e2);
                  return Integer.compare(t1,t2);
              }
          });
 
-         for(Employee e: filter){
-             System.out.println(e);
-         }
-
+         return filter;
 
     }
 
@@ -48,7 +50,5 @@ public class Utility {
         }
         return rez;
     }
-
-
 
 }

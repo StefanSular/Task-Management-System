@@ -62,5 +62,10 @@ public class TaskManagement {
 
     }
 
+    public Map<Employee, List<Task>> getMap() {
+        return map;
+    }
+
+
 
 }

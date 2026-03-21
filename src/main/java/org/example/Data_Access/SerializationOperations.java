@@ -7,6 +7,7 @@ public class SerializationOperations {
  public static void main(String[] args) throws
          ParseException, IOException,
             ClassNotFoundException {
+     User user = new User();
          FileOutputStream fileOutputStream = new
                 FileOutputStream("john_doe_output.txt");
          ObjectOutputStream objectOutputStream = new
