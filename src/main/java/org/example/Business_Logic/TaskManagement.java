@@ -1,6 +1,8 @@
 package org.example.Business_Logic;
 
+import org.example.Data_Model.ComplexTask;
 import org.example.Data_Model.Employee;
+import org.example.Data_Model.SimpleTask;
 import org.example.Data_Model.Task;
 
 import java.util.HashMap;
@@ -33,15 +35,32 @@ public class TaskManagement {
         for(Map.Entry<Employee, List<Task>> e: map.entrySet()){
             if(e.getKey().getIdEmployee()==idEmployee){
                 for(Task t : e.getValue()){
-                    if(t.getStatusTask().equalsIgnoreCase("Completed")){
-                        duration += t.estimateDuration();
-                    }
+//                    if(t.getStatusTask().equalsIgnoreCase("Completed")){
+//                        duration += t.estimateDuration();
+//                    }
+                    duration += calculateDurationRecursiv(t);
                 }
                 return duration;
 
             }
         }
         return duration;
+    }
+
+    private int calculateDurationRecursiv(Task t) {
+        if (t instanceof SimpleTask) {
+            if (t.getStatusTask().equalsIgnoreCase("Completed")) {
+                return t.estimateDuration();
+            }
+            return 0;
+        } else if (t instanceof ComplexTask complex) {
+            int duration = 0;
+            for (Task sub : complex.getTasks()) {
+                duration += calculateDurationRecursiv(sub);
+            }
+            return duration;
+        }
+        return 0;
     }
 
     public void modifyTaskStatus(int idEmployee, int idTask){

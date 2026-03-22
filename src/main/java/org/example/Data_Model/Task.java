@@ -1,6 +1,8 @@
 package org.example.Data_Model;
 
-sealed public abstract class Task permits SimpleTask, ComplexTask {
+import java.io.Serializable;
+
+sealed public abstract class Task implements Serializable permits SimpleTask, ComplexTask {
     private int idTask;
     private String statusTask;
     private static int idcnt=0;

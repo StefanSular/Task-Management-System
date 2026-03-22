@@ -1,6 +1,8 @@
 package org.example.Business_Logic;
 
+import org.example.Data_Model.ComplexTask;
 import org.example.Data_Model.Employee;
+import org.example.Data_Model.SimpleTask;
 import org.example.Data_Model.Task;
 
 import java.util.*;
@@ -29,26 +31,47 @@ public class Utility {
          });
 
          return filter;
+//         for(Employee e: filter){
+//             System.out.println(e);
+//         }
 
     }
 
     public static Map<String, Map<String, Integer>> computeTask(Map<Employee, List<Task>> map, TaskManagement t){
         Map<String, Map<String, Integer>> rez = new HashMap<>();
         for(Map.Entry<Employee, List<Task>> entry : map.entrySet()){
-            int completed =0;
-            int uncompleted =0;
+//            int completed =0;
+//            int uncompleted =0;
+            int[] cnt = new int[2];
             for(Task task: entry.getValue()){
-                if(task.getStatusTask().equalsIgnoreCase("Completed")){
-                    completed++;
-                }
-                else uncompleted++;
+//                if(task.getStatusTask().equalsIgnoreCase("Completed")){
+//                    completed++;
+//                }
+//                else uncompleted++;
+                countRecursiv(task, cnt);
             }
             Map<String, Integer> status = new HashMap<>();
-            status.put("Completed",completed);
-            status.put("Uncompleted",uncompleted);
+            status.put("Completed",cnt[0]);
+            status.put("Uncompleted",cnt[1]);
             rez.put(entry.getKey().getName(), status);
         }
         return rez;
     }
 
+    private static void countRecursiv(Task task, int[] cnt ) {
+        if (task instanceof SimpleTask) {
+            if (task.getStatusTask().equalsIgnoreCase("Completed")) {
+                cnt[0]++;
+            } else cnt[1]++;
+        } else if (task instanceof ComplexTask complex) {
+
+            for (Task subTask : complex.getTasks()) {
+                countRecursiv(subTask, cnt);
+            }
+        }
+    }
+
 }
+
+
+

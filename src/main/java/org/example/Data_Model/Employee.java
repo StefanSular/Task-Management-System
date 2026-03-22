@@ -1,6 +1,8 @@
 package org.example.Data_Model;
 
-public class Employee {
+import java.io.Serializable;
+
+public class Employee implements Serializable {
     private int idEmployee;
     private String name;
     private static int idCounter = 0;
