@@ -26,7 +26,7 @@ public final class ComplexTask extends Task{
 
     public ComplexTask(String statusTask) {
         super( statusTask);
-        this.tasks = new ArrayList<>(tasks);
+        this.tasks = new ArrayList<>();
     }
 
     public List<Task> getTasks() {

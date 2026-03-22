@@ -22,6 +22,8 @@ public class GUI extends JFrame {
     private JTextField tfStart, tfEnd, tfStatus;
     private JTextField tfAssignEmpId;
     private JTextField tfModifyEmpId, tfModifyTaskId;
+    private JTextField tfComplexStatus;
+    private JTextField tfSubTaskIds;
 
     private List<Task> createdTasks = new ArrayList<>();
 
@@ -34,7 +36,7 @@ public class GUI extends JFrame {
         setTitle("Task Management System Pro");
         setSize(900, 700);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setLocationRelativeTo(null); // Centrează fereastra pe ecran
+        setLocationRelativeTo(null);
         setLayout(new BorderLayout(10, 10));
 
 
@@ -60,6 +62,13 @@ public class GUI extends JFrame {
                 new String[]{"Start:", "End:", "Status:"},
                 new JTextField[]{tfStart = new JTextField(), tfEnd = new JTextField(), tfStatus = new JTextField()},
                 createButton("Create Task", e -> addTaskAction())));
+
+
+
+        controlPanel.add(createSectionPanel("Create Complex Task",
+                new String[]{"Status:", "Sub-task IDs:"},
+                new JTextField[]{tfComplexStatus = new JTextField(), tfSubTaskIds = new JTextField()},
+                createButton("Create Complex", e -> addComplexTaskAction())));
 
 
         controlPanel.add(createSectionPanel("Assign Task",
@@ -200,5 +209,49 @@ public class GUI extends JFrame {
             displayArea.append(" " + name + " -> Completed: " + data.get("Completed") +
                     " | Uncompleted: " + data.get("Uncompleted") + "\n");
         });
+    }
+
+
+    private void addComplexTaskAction() {
+        try {
+            String status = tfComplexStatus.getText();
+            String idsText = tfSubTaskIds.getText();
+            ComplexTask complexTask = new ComplexTask(status);
+
+
+            if (idsText != null && !idsText.trim().isEmpty()) {
+                String[] ids = idsText.split(",");
+                List<Task> tasksToBundle = new ArrayList<>();
+
+                for (String idStr : ids) {
+                    int id = Integer.parseInt(idStr.trim());
+                    Task found = null;
+
+
+                    for (Task t : createdTasks) {
+                        if (t.getIdTask() == id) {
+                            found = t;
+                            break;
+                        }
+                    }
+
+                    if (found != null) {
+                        complexTask.addTask(found);
+                        tasksToBundle.add(found);
+                    } else {
+                        displayArea.append(" Warning: Task ID " + id + " not found in unassigned queue.\n");
+                    }
+                }
+                createdTasks.removeAll(tasksToBundle);
+            }
+            createdTasks.add(complexTask);
+            displayArea.append(" Complex Task Created: ID " + complexTask.getIdTask() + " (Contains " + complexTask.getTasks().size() + " sub-tasks)\n");
+
+            tfComplexStatus.setText("");
+            tfSubTaskIds.setText("");
+
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Invalid input! Use comma-separated numbers for IDs (e.g., 1,2,3).");
+        }
     }
 }
