@@ -34,7 +34,7 @@ public class GUI extends JFrame {
         this.tm = tm;
         map = tm.getMap();
 
-        setTitle("Task Management System Pro");
+        setTitle("Task Management System");
         setSize(900, 800);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
