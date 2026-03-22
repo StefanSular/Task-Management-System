@@ -24,6 +24,7 @@ public class GUI extends JFrame {
     private JTextField tfModifyEmpId, tfModifyTaskId;
     private JTextField tfComplexStatus;
     private JTextField tfSubTaskIds;
+    private JTextField tfCalcDurationEmpId;
 
     private List<Task> createdTasks = new ArrayList<>();
 
@@ -34,7 +35,7 @@ public class GUI extends JFrame {
         map = tm.getMap();
 
         setTitle("Task Management System Pro");
-        setSize(900, 700);
+        setSize(900, 800);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
         setLayout(new BorderLayout(10, 10));
@@ -83,23 +84,34 @@ public class GUI extends JFrame {
                 createButton("Update Status", e -> modifyTaskAction())));
 
 
+        controlPanel.add(createSectionPanel("Calc Work Duration",
+                new String[]{"Emp ID:"},
+                new JTextField[]{tfCalcDurationEmpId = new JTextField(10)},
+                createButton("Calculate", e -> calcDurationAction())));
+
+
         JPanel globalActions = new JPanel(new FlowLayout(FlowLayout.CENTER, 20, 10));
         JButton btnView = new JButton("View All Data");
         JButton btnStats = new JButton("Generate Statistics");
+        JButton btnFilter = new JButton("Filter > 40h");
 
 
         btnView.setPreferredSize(new Dimension(180, 40));
         btnStats.setPreferredSize(new Dimension(180, 40));
+        btnFilter.setPreferredSize(new Dimension(180, 40));
 
         btnView.addActionListener(e -> viewAction());
         btnStats.addActionListener(e -> statsAction());
+        btnFilter.addActionListener(e -> filterAction());
 
         globalActions.add(btnView);
         globalActions.add(btnStats);
+        globalActions.add(btnFilter);
 
 
         add(controlPanel, BorderLayout.WEST);
         add(globalActions, BorderLayout.SOUTH);
+
 
         setVisible(true);
     }
@@ -209,6 +221,37 @@ public class GUI extends JFrame {
             displayArea.append(" " + name + " -> Completed: " + data.get("Completed") +
                     " | Uncompleted: " + data.get("Uncompleted") + "\n");
         });
+    }
+
+
+    private void calcDurationAction() {
+        try {
+            int empId = Integer.parseInt(tfCalcDurationEmpId.getText());
+            int duration = tm.calculateEmployeeWorkDuration(empId);
+            displayArea.append(" Employee ID " + empId + " total completed work duration: " + duration + " hours\n");
+            tfCalcDurationEmpId.setText("");
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Invalid input! Please enter a valid Employee ID.");
+        }
+    }
+
+
+    private void filterAction() {
+        displayArea.setText(" EMPLOYEES WITH >= 40 HOURS \n");
+        try {
+            List<Employee> filteredList = Utility.displayEmployeeGraterWorkDuration40(map, tm);
+
+            if (filteredList.isEmpty()) {
+                displayArea.append(" No employees found with work duration >= 40 hours.\n");
+            } else {
+                for (Employee emp : filteredList) {
+                    int duration = tm.calculateEmployeeWorkDuration(emp.getIdEmployee());
+                    displayArea.append(" - " + emp.getName() + " (ID: " + emp.getIdEmployee() + ") -> " + duration + " hours\n");
+                }
+            }
+        } catch (Exception e) {
+            displayArea.append(" Error calculating filter: Make sure tasks have correct estimated duration.\n");
+        }
     }
 
 
