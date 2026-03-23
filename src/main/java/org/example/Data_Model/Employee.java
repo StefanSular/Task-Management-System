@@ -15,6 +15,13 @@ public class Employee implements Serializable {
         this.name = name;
     }
 
+    public static int getIdCounter() {
+        return idCounter;
+    }
+
+    public static void setIdCounter(int idCounter) {
+        Employee.idCounter = idCounter;
+    }
 
     public int getIdEmployee() {
         return idEmployee;

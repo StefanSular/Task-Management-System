@@ -85,6 +85,7 @@ public class TaskManagement {
         return map;
     }
 
-
-
+    public void setMap(Map<Employee, List<Task>> map) {
+        this.map = map;
+    }
 }

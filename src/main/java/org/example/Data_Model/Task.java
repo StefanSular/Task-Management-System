@@ -14,6 +14,14 @@ sealed public abstract class Task implements Serializable permits SimpleTask, Co
         this.statusTask = statusTask;
     }
 
+    public static int getIdcnt() {
+        return idcnt;
+    }
+
+    public static void setIdcnt(int idcnt) {
+        Task.idcnt = idcnt;
+    }
+
     public int getIdTask() {
         return idTask;
     }

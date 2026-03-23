@@ -2,12 +2,14 @@ package org.example.GUI;
 
 import org.example.Business_Logic.TaskManagement;
 import org.example.Business_Logic.Utility;
+import org.example.Data_Access.SerializationOperations;
 import org.example.Data_Model.*;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.TitledBorder;
 import java.awt.*;
+import java.io.IOException;
 import java.util.*;
 import java.util.List;
 
@@ -94,19 +96,27 @@ public class GUI extends JFrame {
         JButton btnView = new JButton("View All Data");
         JButton btnStats = new JButton("Generate Statistics");
         JButton btnFilter = new JButton("Filter > 40h");
+        JButton btnSave = new JButton("Save Data");
+        JButton btnLoad = new JButton("Load Data");
 
 
         btnView.setPreferredSize(new Dimension(180, 40));
         btnStats.setPreferredSize(new Dimension(180, 40));
         btnFilter.setPreferredSize(new Dimension(180, 40));
+        btnSave.setPreferredSize(new Dimension(100, 40));
+        btnLoad.setPreferredSize(new Dimension(100, 40));
 
         btnView.addActionListener(e -> viewAction());
         btnStats.addActionListener(e -> statsAction());
         btnFilter.addActionListener(e -> filterAction());
+        btnSave.addActionListener(e -> saveData());
+        btnLoad.addActionListener(e -> loadData());
 
         globalActions.add(btnView);
         globalActions.add(btnStats);
         globalActions.add(btnFilter);
+        globalActions.add(btnSave);
+        globalActions.add(btnLoad);
 
 
         add(controlPanel, BorderLayout.WEST);
@@ -207,7 +217,9 @@ public class GUI extends JFrame {
         displayArea.setText(" CURRENT DATA VIEW \n");
         for (Map.Entry<Employee, List<Task>> entry : map.entrySet()) {
             displayArea.append(" " + entry.getKey().getName() + " (ID: " + entry.getKey().getIdEmployee() + "):\n");
-            if (entry.getValue().isEmpty()) displayArea.append("   [No tasks assigned]\n");
+            if (entry.getValue().isEmpty()){
+                displayArea.append("   [No tasks assigned]\n");
+            }
             for (Task t : entry.getValue()) {
                 displayArea.append("   - Task " + t.getIdTask() + " | Status: " + t.getStatusTask() + "\n");
             }
@@ -295,6 +307,52 @@ public class GUI extends JFrame {
 
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(this, "Invalid input! Use comma-separated numbers for IDs (e.g., 1,2,3).");
+        }
+    }
+
+    private void saveData() {
+        try {
+            SerializationOperations.serializeData(tm.getMap(), "employee_task_data");
+            displayArea.append("Datele au fost salvate!\n");
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(this, "Eroare la salvare: " + e.getMessage());
+        }
+    }
+
+
+    private void loadData() {
+        try {
+            Object loadedData = SerializationOperations.deserializeData("employee_task_data");
+            Map<Employee, List<Task>> loadedMap = (Map<Employee, List<Task>>) loadedData;
+
+            tm.setMap(loadedMap);
+            this.map = tm.getMap();
+
+            int maxEmployeeID =0;
+            int maxTaskID =0;
+
+            for (Map.Entry<Employee, List<Task>> entry : loadedMap.entrySet()) {
+                if (entry.getKey().getIdEmployee() > maxEmployeeID) {
+                    maxEmployeeID = entry.getKey().getIdEmployee();
+                }
+
+                for (Task t : entry.getValue()) {
+                    if (t.getIdTask() > maxTaskID) {
+                        maxTaskID = t.getIdTask();
+                    }
+                }
+            }
+
+            maxEmployeeID++;
+            maxTaskID++;
+            Employee.setIdCounter(maxEmployeeID);
+            Task.setIdcnt(maxTaskID);
+
+
+
+            displayArea.append(" Datele au fost încarcate!\n");
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Eroare la încarcare: " + e.getMessage());
         }
     }
 }
