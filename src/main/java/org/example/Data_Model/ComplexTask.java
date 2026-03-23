@@ -36,4 +36,10 @@ public final class ComplexTask extends Task{
     public void setTasks(List<Task> tasks) {
         this.tasks = tasks;
     }
+
+    public void showTasks(){
+        for(Task t:tasks){
+            System.out.println(t);
+        }
+    }
 }

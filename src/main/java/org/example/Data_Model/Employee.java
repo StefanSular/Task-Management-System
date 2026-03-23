@@ -6,6 +6,7 @@ public class Employee implements Serializable {
     private int idEmployee;
     private String name;
     private static int idCounter = 0;
+    private static final long serialVersionUID = 1L;
 
 
     public Employee() {}

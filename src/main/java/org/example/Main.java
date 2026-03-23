@@ -1,7 +1,7 @@
 package org.example;
 
 import org.example.Business_Logic.TaskManagement;
-import org.example.Data_Model.Employee
+import org.example.Data_Model.Employee;
 import org.example.Data_Model.SimpleTask;
 import org.example.Data_Model.Task;
 import org.example.GUI.GUI;

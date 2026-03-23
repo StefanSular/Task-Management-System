@@ -88,7 +88,7 @@ public class GUI extends JFrame {
 
         controlPanel.add(createSectionPanel("Calc Work Duration",
                 new String[]{"Emp ID:"},
-                new JTextField[]{tfCalcDurationEmpId = new JTextField(10)},
+                new JTextField[]{tfCalcDurationEmpId = new JTextField()},
                 createButton("Calculate", e -> calcDurationAction())));
 
 
@@ -158,6 +158,8 @@ public class GUI extends JFrame {
         btn.addActionListener(listener);
         return btn;
     }
+
+
 
 
 

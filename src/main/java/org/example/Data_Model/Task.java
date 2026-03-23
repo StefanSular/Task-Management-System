@@ -6,6 +6,7 @@ sealed public abstract class Task implements Serializable permits SimpleTask, Co
     private int idTask;
     private String statusTask;
     private static int idcnt=0;
+    private static final long serialVersionUID = 1L;
 
     public abstract int estimateDuration();
 
@@ -36,5 +37,13 @@ sealed public abstract class Task implements Serializable permits SimpleTask, Co
 
     public void setStatusTask(String statusTask) {
         this.statusTask = statusTask;
+    }
+
+    @Override
+    public String toString() {
+        return "Task{" +
+                "idTask=" + idTask +
+                ", statusTask='" + statusTask + '\'' +
+                '}';
     }
 }
