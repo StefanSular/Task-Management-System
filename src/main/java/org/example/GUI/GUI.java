@@ -146,7 +146,8 @@ public class GUI extends JFrame {
             section.add(fields[i], gbc);
         }
 
-        gbc.gridx = 0; gbc.gridy = labels.length;
+        gbc.gridx = 0;
+        gbc.gridy = labels.length;
         gbc.gridwidth = 2;
         section.add(btn, gbc);
 
@@ -215,17 +216,46 @@ public class GUI extends JFrame {
         }
     }
 
+//    private void viewAction() {
+//        displayArea.setText(" CURRENT DATA VIEW \n");
+//        for (Map.Entry<Employee, List<Task>> entry : map.entrySet()) {
+//            displayArea.append(" " + entry.getKey().getName() + " (ID: " + entry.getKey().getIdEmployee() + "):\n");
+//            if (entry.getValue().isEmpty()){
+//                displayArea.append("   [No tasks assigned]\n");
+//            }
+//            for (Task t : entry.getValue()) {
+//                displayArea.append("   - Task " + t.getIdTask() + " | Status: " + t.getStatusTask() + "\n");
+//            }
+//        }
+//    }
+
     private void viewAction() {
-        displayArea.setText(" CURRENT DATA VIEW \n");
+        displayArea.setText(" --- CURRENT DATA VIEW --- \n");
         for (Map.Entry<Employee, List<Task>> entry : map.entrySet()) {
-            displayArea.append(" " + entry.getKey().getName() + " (ID: " + entry.getKey().getIdEmployee() + "):\n");
-            if (entry.getValue().isEmpty()){
-                displayArea.append("   [No tasks assigned]\n");
-            }
+            displayArea.append(" Employee: " + entry.getKey().getName() + " (ID: " + entry.getKey().getIdEmployee() + ")\n");
             for (Task t : entry.getValue()) {
-                displayArea.append("   - Task " + t.getIdTask() + " | Status: " + t.getStatusTask() + "\n");
+                displayArea.append(getTaskRepresentation(t, 1));
             }
         }
+    }
+
+
+
+    private String getTaskRepresentation(Task t, int depth) {
+        String indent = "    ".repeat(depth);
+        StringBuilder sb = new StringBuilder();
+
+        if (t instanceof ComplexTask) {
+            ComplexTask ct = (ComplexTask) t;
+            sb.append(indent).append("[C] Complex Task ID: ").append(t.getIdTask()).append(" | Status: ").append(t.getStatusTask()).append("\n");
+            for (Task subTask : ct.getTasks()) {
+                sb.append(getTaskRepresentation(subTask, depth + 1));
+            }
+        } else {
+            sb.append(indent).append("[S] Simple Task ID: ").append(t.getIdTask())
+                    .append(" | Status: ").append(t.getStatusTask()).append("\n");
+        }
+        return sb.toString();
     }
 
     private void statsAction() {
